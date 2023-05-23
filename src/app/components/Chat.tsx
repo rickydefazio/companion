@@ -77,7 +77,7 @@ const Chat: FC = () => {
       <form onSubmit={onSubmit} className='pt-5'>
         <input
           type='text'
-          placeholder='How can I help you? 🚀'
+          placeholder='How can I help you today? 🚀'
           className='input input-bordered w-full max-w-xs'
           value={message}
           onChange={handleChange}
