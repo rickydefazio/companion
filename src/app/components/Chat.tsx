@@ -23,7 +23,7 @@ const Chat: FC = () => {
     {
       role: ChatCompletionRequestMessageRoleEnum.System,
       content:
-        'I am a highly intelligent question answering bot specifically created to assist with helping you achieve your goals. I will provide you with the most accurate information possible to help you learn, plan and execute on your vision.'
+        'You are a highly intelligent question answering bot specifically created to assist with helping achieve my goals. You will provide me with the most accurate information possible to help me learn, plan and execute on my vision.'
     }
   ]);
 
@@ -42,6 +42,8 @@ const Chat: FC = () => {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (message === '') return;
 
     const userMessage: ChatCompletionRequestMessage = {
       role: ChatCompletionRequestMessageRoleEnum.User,
@@ -75,13 +77,33 @@ const Chat: FC = () => {
       {loading && <progress className='progress w-56'></progress>}
 
       <form onSubmit={onSubmit} className='pt-5'>
-        <input
-          type='text'
-          placeholder='How can I help you today? 🚀'
-          className='input input-bordered w-full max-w-xs'
-          value={message}
-          onChange={handleChange}
-        />
+        <div className='form-control'>
+          <div className='input-group justify-center'>
+            <input
+              type='text'
+              placeholder='How can I help you today? 🤖'
+              className='input input-bordered w-full max-w-xs'
+              value={message}
+              onChange={handleChange}
+            />
+            <button className='btn btn-square'>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                className='h-6 w-6 text-primary'
+                fill='none'
+                viewBox='0 0 24 24'
+                stroke='currentColor'
+              >
+                <path
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  strokeWidth='2'
+                  d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
       </form>
     </>
   );
