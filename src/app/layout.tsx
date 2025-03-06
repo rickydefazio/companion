@@ -1,12 +1,6 @@
-import ParticlesBackground from './components/ParticlesBackground';
 import './globals.css';
 import { Inter } from 'next/font/google';
-
-import dynamic from 'next/dynamic';
-
-const ParticlesBg = dynamic(() => import('./components/ParticlesBackground'), {
-  ssr: false
-});
+import ClientParticles from './components/ClientParticles';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -23,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang='en' data-theme='cupcake'>
       <body className={inter.className}>
-        <ParticlesBg />
+        <ClientParticles />
         {children}
       </body>
     </html>

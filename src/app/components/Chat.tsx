@@ -9,19 +9,16 @@ import {
   useEffect,
   ChangeEvent
 } from 'react';
-import {
-  ChatCompletionRequestMessage,
-  ChatCompletionRequestMessageRoleEnum
-} from 'openai';
+import { ChatCompletionMessageParam } from 'openai/resources/chat/completions';
 import Message from './Message';
 import { generateChat } from '../utils';
 
 const Chat: FC = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
-  const [chat, setChat] = useState<ChatCompletionRequestMessage[]>([
+  const [chat, setChat] = useState<ChatCompletionMessageParam[]>([
     {
-      role: ChatCompletionRequestMessageRoleEnum.System,
+      role: 'system',
       content:
         'You are a highly intelligent question answering bot specifically created to assist with helping achieve my goals. You will provide me with the most accurate information possible to help me learn, plan and execute on my vision.'
     }
@@ -45,8 +42,8 @@ const Chat: FC = () => {
 
     if (message === '') return;
 
-    const userMessage: ChatCompletionRequestMessage = {
-      role: ChatCompletionRequestMessageRoleEnum.User,
+    const userMessage: ChatCompletionMessageParam = {
+      role: 'user',
       content: message
     };
     const updatedChat = [...chat, userMessage];
@@ -55,8 +52,8 @@ const Chat: FC = () => {
     const response = await generateChat(updatedChat);
 
     if (response) {
-      const aiMessage: ChatCompletionRequestMessage = {
-        role: ChatCompletionRequestMessageRoleEnum.Assistant,
+      const aiMessage: ChatCompletionMessageParam = {
+        role: 'assistant',
         content: response
       };
       setChat([...updatedChat, aiMessage]);
